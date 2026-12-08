@@ -9,8 +9,8 @@ A quantitative prediction workspace featuring 1-second Swing Prediction, correla
 
 | Quick link | Open |
 | --- | --- |
-| **Live Demo** | [Launch Live App](<YOUR_LIVE_DEMO_URL>) |
-| **Demo Video (2 min)** | [Watch Demo Video](<YOUR_DEMO_VIDEO_URL>) |
+| **Live Demo** | [Launch Live App](<https://shardperp-psi.vercel.app/web/>) |
+| **Demo Video (2 min)** | [Watch Demo Video](<https://youtu.be/aPSDm_VgNew>) |
 | **Solana Devnet Program** | [8NqP57PY6siYSHy8CT5tVc3KZX1wzLnGSrA8NiZ9XpwS](https://explorer.solana.com/address/8NqP57PY6siYSHy8CT5tVc3KZX1wzLnGSrA8NiZ9XpwS?cluster=devnet) |
 
 This checkout contains the **Prediction** app, Solana workspace programs, and reference pricing engines. The hosted project also includes the **SHARD/PERP** terminal and its separately deployed Devnet program. [Hosted landing page](https://shardperp-psi.vercel.app/) · [Hosted Prediction](https://shardperp-psi.vercel.app/prism.html#crypto)
