@@ -1,0 +1,21 @@
+{
+  "name": "prediction-swing-prediction-market",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Shard Perp & Prediction — a trading workspace for event markets, short-duration crypto predictions, stock spreads, correlated combos, and portfolio margin.",
+  "scripts": {
+    "start": "APP_ENV=paper node app/server.mjs",
+    "test": "node --test app/*.test.mjs",
+    "build:predict": "esbuild src/lib/pmAmm.ts --bundle --platform=browser --format=esm --external:fs --external:process --define:process.env.NODE_ENV='\"production\"' --outfile=app/predict.bundle.js && esbuild scripts/twap-resolver.ts --bundle --platform=node --format=cjs --outfile=scripts/twap-resolver.cjs",
+    "keeper:predict": "node scripts/twap-resolver.cjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "^1.2.2",
+    "@pm-amm/sdk": "^0.2.0",
+    "@solana/spl-token": "^0.4.15",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,7 @@
+[package]
+name = "bundles-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Gaussian Copula (Genz MVNCDF) joint outcome pricing engine for Bundles on Solana"
+
+[dependencies]

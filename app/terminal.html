@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWINGMARKET — 1s Micro-Volatility Prediction Market</title>
+  <link rel="stylesheet" href="/swing.css" />
+</head>
+<body>
+
+  <!-- ==================== TOP HEADER BAR ==================== -->
+  <header class="topbar">
+    <div class="topbar-row">
+      <!-- Brand & Asset Selector -->
+      <div class="row-flex">
+        <div class="row-tight">
+          <div class="brand-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+              <polyline points="16 7 22 7 22 13"></polyline>
+            </svg>
+          </div>
+          <span class="brand-name">SWINGMARKET</span>
+          <span class="engine-tag">1s ENGINE</span>
+          <a href="/" class="engine-tag" style="text-decoration:none;color:var(--zinc-200);">MARKETS</a>
+        </div>
+
+        <div class="v-sep hide-mobile-sep"></div>
+
+        <!-- Asset Selector -->
+        <div id="assetSelector" class="asset-group">
+          <button data-asset="BTCUSDT" class="asset-btn active">BTC <span class="text-zinc-400">$10</span></button>
+          <button data-asset="ETHUSDT" class="asset-btn">ETH <span class="text-zinc-500">$1</span></button>
+          <button data-asset="SOLUSDT" class="asset-btn">SOL <span class="text-zinc-500">$0.05</span></button>
+        </div>
+      </div>
+
+      <!-- Feed Status, Chaos Mode & Paper Wallet -->
+      <div class="row-tight">
+        <button id="feedToggleBtn" class="ctrl-btn">
+          <span id="feedDot" class="dot dot-amber animate-pulse"></span>
+          <span id="feedText">CONNECTING 1s...</span>
+        </button>
+
+        <button id="chaosBtn" class="ctrl-btn">
+          <span class="dot-sm dot-amber"></span>
+          <span>CHAOS MODE (3x VOL)</span>
+        </button>
+
+        <div class="wallet-pill">
+          <div>
+            <span class="lbl-9">Paper Wallet</span>
+            <span id="walletDisplay" class="font-mono text-white tabular-nums" style="font-size:13px;font-weight:600;">$1,000.00</span>
+          </div>
+          <div class="v-sep hide-mobile-sep"></div>
+          <div>
+            <span class="lbl-9">PnL</span>
+            <span id="pnlDisplay" class="font-mono text-zinc-400 tabular-nums" style="font-size:12px;font-weight:600;">$0.00</span>
+          </div>
+          <button id="resetWalletBtn" title="Reset Paper Wallet to $1,000" class="reset-btn">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testing & Lifecycle Subbar -->
+    <div class="subbar">
+      <div class="subbar-inner">
+        <div class="row-flex">
+          <span class="text-zinc-500">ROUND #<span id="roundNumHeader" class="text-zinc-200">1</span></span>
+          <span id="phaseBadge" class="pill-badge pill-emerald">BETTING OPEN (30s)</span>
+          <span id="phaseTimerDisplay" class="text-white tabular-nums" style="font-weight:700;">00:30</span>
+        </div>
+
+        <div class="row-tight">
+          <span class="text-zinc-500" style="font-size:10px;margin-right:4px;">CONTROLS:</span>
+          <button id="btnStartLive" class="sub-ctrl-btn text-emerald">START LIVE NOW</button>
+          <button id="btnFastForward" class="sub-ctrl-btn text-zinc-200">FAST-FORWARD +60s</button>
+          <button id="btnSettleNow" class="sub-ctrl-btn text-amber">SETTLE NOW</button>
+          <button id="btnNewRound" class="sub-ctrl-btn text-zinc-300">NEW ROUND</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="main-wrap">
+
+    <!-- INLINE SETTLEMENT BANNER -->
+    <section id="settlementBanner" class="settlement-banner hidden">
+      <div class="banner-inner">
+        <div>
+          <div class="row-tight" style="margin-bottom:6px;">
+            <span class="pill-badge pill-amber">ROUND #<span id="settleRoundNum">1</span> SETTLED</span>
+            <span id="settleWinnerBadge" class="pill-badge pill-emerald">WINNER: UP DOMINATES</span>
+          </div>
+          <p id="settleSummaryText" class="font-mono text-zinc-200" style="margin:4px 0;font-size:13px;"></p>
+          <p id="settleLosersText" class="font-mono text-zinc-400" style="margin:0;font-size:11px;"></p>
+        </div>
+        <div class="row-flex">
+          <div class="font-mono text-right">
+            <span class="lbl-10">Your Round Payout / PnL</span>
+            <span id="settleUserPayout" class="tabular-nums text-white" style="font-size:17px;font-weight:700;">$0.00</span>
+          </div>
+          <button id="bannerNewRoundBtn" class="banner-btn">Next Round &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIMARY BENTO GRID -->
+    <div class="bento-grid">
+
+      <!-- LEFT / CENTER (8 cols) -->
+      <div class="col-left">
+
+        <!-- 1-SECOND TELEMETRY & CANDLESTICK CHART -->
+        <section class="card">
+          <div class="card-head">
+            <div class="row-flex" style="gap:16px;">
+              <div>
+                <div class="row-tight">
+                  <span id="chartSymbolLabel" class="font-mono text-zinc-400" style="font-size:12px;">BTCUSDT &middot; 1s</span>
+                  <span id="stepRuleLabel" class="engine-tag">&plusmn;$10.00 STEP</span>
+                </div>
+                <div id="livePriceEl" class="live-price tabular-nums">$46,500.00</div>
+              </div>
+
+              <div class="v-sep" style="height:38px;"></div>
+
+              <div>
+                <span class="lbl-10">Moving Anchor</span>
+                <span id="anchorPriceEl" class="anchor-price tabular-nums">$46,500.00</span>
+                <span id="anchorDiffEl" class="font-mono text-zinc-400 tabular-nums" style="font-size:11px;display:block;">&Delta; $0.00</span>
+              </div>
+
+              <div class="v-sep" style="height:38px;"></div>
+
+              <div>
+                <span class="lbl-10">Round Clock</span>
+                <span id="roundClockEl" class="round-clock tabular-nums">300s</span>
+                <span id="barPulseEl" class="font-mono text-zinc-500 tabular-nums" style="font-size:11px;display:block;">1s tick: 0.0s</span>
+              </div>
+            </div>
+
+            <div style="text-align:right;">
+              <span class="lbl-10" style="margin-bottom:4px;">Live Winning State</span>
+              <span id="leadingBadge" class="pill-badge pill-muted" style="font-size:12px;padding:4px 10px;">WAITING FOR LIVE</span>
+            </div>
+          </div>
+
+          <!-- Counters & Dual 100+ CHOP Progress Meters -->
+          <div class="counters-3">
+            <div id="upStatBox" class="stat-cell">
+              <div class="row-flex" style="justify-content:space-between;">
+                <span class="font-mono text-emerald" style="font-size:11px;font-weight:600;">&#9650; UP MOVES</span>
+                <span id="upCountEl" class="stat-num text-emerald tabular-nums">0</span>
+              </div>
+              <div class="row-flex" style="justify-content:space-between;font-family:var(--mono);font-size:10px;">
+                <span class="text-zinc-500">CHOP Target</span>
+                <span id="upChopText" class="tabular-nums text-zinc-300">0 / 100</span>
+              </div>
+              <div class="track"><div id="upChopBar" class="fill-emerald" style="width:0%;"></div></div>
+            </div>
+
+            <div id="downStatBox" class="stat-cell">
+              <div class="row-flex" style="justify-content:space-between;">
+                <span class="font-mono text-rose" style="font-size:11px;font-weight:600;">&#9660; DOWN MOVES</span>
+                <span id="downCountEl" class="stat-num text-rose tabular-nums">0</span>
+              </div>
+              <div class="row-flex" style="justify-content:space-between;font-family:var(--mono);font-size:10px;">
+                <span class="text-zinc-500">CHOP Target</span>
+                <span id="downChopText" class="tabular-nums text-zinc-300">0 / 100</span>
+              </div>
+              <div class="track"><div id="downChopBar" class="fill-rose" style="width:0%;"></div></div>
+            </div>
+
+            <div class="stat-cell">
+              <div class="row-flex" style="justify-content:space-between;">
+                <span class="font-mono text-zinc-300" style="font-size:11px;font-weight:600;">TOTAL MOVES</span>
+                <span id="totalCountEl" class="stat-num text-white tabular-nums">0</span>
+              </div>
+              <div class="row-flex" style="justify-content:space-between;font-family:var(--mono);font-size:10px;">
+                <span class="text-zinc-500">1s Candles Logged</span>
+                <span id="candlesLoggedEl" class="tabular-nums text-zinc-300">0 / 300</span>
+              </div>
+              <div class="font-mono text-zinc-400" style="font-size:10px;">
+                Both &ge; 100 triggers <span class="text-amber" style="font-weight:600;">CHOP</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- High-DPI 1-Second Candlestick Canvas -->
+          <div class="canvas-wrap">
+            <canvas id="klineCanvas"></canvas>
+            <div class="canvas-legend">
+              <span class="text-emerald">&#9632; 1s Up</span>
+              <span class="text-rose">&#9632; 1s Down</span>
+              <span class="text-cyan">--- Anchor</span>
+              <span class="text-zinc-400">&plusmn;Step Trigger Bands</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- THE 3-BUTTON MUTUALLY EXCLUSIVE PARI-MUTUEL POOL -->
+        <section>
+          <div class="pool-head">
+            <h2 class="font-mono text-zinc-200" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;">
+              3-Way Mutually Exclusive Pool &middot; <span class="text-zinc-400">1 Winner Takes All</span>
+            </h2>
+            <div class="font-mono text-zinc-400 tabular-nums" style="font-size:12px;">
+              Shared Pool: <span id="totalPoolDisplay" class="text-white" style="font-weight:600;">$0.00</span> &middot; 2% Fee
+            </div>
+          </div>
+          <div id="poolCardsContainer" class="pool-grid"></div>
+        </section>
+      </div>
+
+      <!-- RIGHT SIDEBAR (4 cols) -->
+      <aside class="col-right">
+
+        <!-- COMPACT BET SLIP -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="font-mono text-zinc-200" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;">Bet Slip</h2>
+            <span id="slipPhasePill" class="pill-badge pill-emerald">BETTING OPEN</span>
+          </div>
+
+          <div class="slip-body">
+            <div id="slipOutcomeBox" class="box-obsidian box-sel-up">
+              <div class="row-flex" style="justify-content:space-between;">
+                <span id="slipOutcomeName" class="font-mono text-emerald" style="font-size:12px;font-weight:700;">UP DOMINATES</span>
+                <span id="slipImpliedPrice" class="font-mono text-white tabular-nums" style="font-size:12px;font-weight:600;">$0.33</span>
+              </div>
+              <p id="slipOutcomeRule" class="font-mono text-zinc-400" style="margin:5px 0 0;font-size:11px;">
+                Wins if UP &gt; DOWN and NOT both &ge; 100.
+              </p>
+            </div>
+
+            <div>
+              <div class="row-flex" style="justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:6px;">
+                <span class="text-zinc-400">Stake (USDT)</span>
+                <span class="text-zinc-500">Avail: <span id="slipAvailBal" class="text-zinc-300 tabular-nums">$1,000.00</span></span>
+              </div>
+              <div class="chips-5">
+                <button data-stake="10" class="stake-chip">$10</button>
+                <button data-stake="25" class="stake-chip">$25</button>
+                <button data-stake="50" class="stake-chip">$50</button>
+                <button data-stake="100" class="stake-chip">$100</button>
+                <button data-stake="MAX" class="stake-chip text-amber">MAX</button>
+              </div>
+              <div class="stake-input-wrap">
+                <span class="stake-prefix">$</span>
+                <input id="stakeInput" type="number" min="1" step="1" value="50" class="stake-input tabular-nums" />
+                <span class="stake-suffix">USDT</span>
+              </div>
+            </div>
+
+            <div class="box-obsidian font-mono" style="display:flex;flex-direction:column;gap:6px;font-size:12px;">
+              <div class="row-flex" style="justify-content:space-between;">
+                <span class="text-zinc-400">Est. Multiplier (after 2% fee)</span>
+                <span id="slipEstMult" class="text-white tabular-nums" style="font-weight:600;">2.94x</span>
+              </div>
+              <div class="row-flex" style="justify-content:space-between;">
+                <span class="text-zinc-400">Est. Payout</span>
+                <span id="slipEstPayout" class="text-white tabular-nums" style="font-weight:600;">$147.00</span>
+              </div>
+              <div class="row-flex" style="justify-content:space-between;border-top:1px solid var(--border-subtle);padding-top:6px;">
+                <span class="text-zinc-400">Est. Net Profit</span>
+                <span id="slipEstProfit" class="text-emerald tabular-nums" style="font-weight:600;">+$97.00</span>
+              </div>
+            </div>
+
+            <button id="placeBetBtn" class="cta-btn cta-up">PLACE BET</button>
+
+            <div style="border-top:1px solid var(--border-subtle);padding-top:8px;">
+              <span class="lbl-10" style="margin-bottom:6px;">Your Active Stakes (Round #<span id="slipRoundNum">1</span>)</span>
+              <div class="stakes-3">
+                <div class="stake-mini"><span class="lbl-9 text-emerald">UP</span><span id="myStakeUP" class="text-zinc-300 tabular-nums" style="display:block;margin-top:4px;">$0</span></div>
+                <div class="stake-mini"><span class="lbl-9 text-rose">DOWN</span><span id="myStakeDOWN" class="text-zinc-300 tabular-nums" style="display:block;margin-top:4px;">$0</span></div>
+                <div class="stake-mini"><span class="lbl-9 text-amber">CHOP</span><span id="myStakeCHOP" class="text-zinc-300 tabular-nums" style="display:block;margin-top:4px;">$0</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- RECENT ROUNDS HISTORY STRIP -->
+        <section class="card">
+          <div class="card-head">
+            <h2 class="font-mono text-zinc-200" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;">Recent Rounds</h2>
+            <span id="historyCountBadge" class="font-mono text-zinc-500" style="font-size:10px;">0 settled</span>
+          </div>
+          <div id="recentRoundsList" class="history-list">
+            <div class="text-zinc-500" style="text-align:center;padding:16px 0;font-size:11px;">No settled rounds yet.</div>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- BOTTOM AUDITABILITY PANEL -->
+    <section class="card">
+      <div class="card-head">
+        <div class="row-tight">
+          <span class="dot dot-cyan"></span>
+          <h2 class="font-mono text-zinc-200" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:0.06em;">1-Second Audit Log</h2>
+          <span class="font-mono text-zinc-500" style="font-size:11px;">Deterministic 1s close verification</span>
+        </div>
+        <span id="auditRowCount" class="font-mono text-zinc-400 tabular-nums" style="font-size:11px;">0 ticks</span>
+      </div>
+      <div class="audit-scroll">
+        <table class="audit-tbl">
+          <thead>
+            <tr>
+              <th>UTC Time</th>
+              <th>1s Close</th>
+              <th>Anchor</th>
+              <th>Diff</th>
+              <th class="text-right">Credited (+UP / +DN)</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody" class="tabular-nums">
+            <tr><td colspan="5" class="text-zinc-500" style="padding:24px;text-align:center;">Waiting for closed 1-second candles...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="/swing.js"></script>
+</body>
+</html>

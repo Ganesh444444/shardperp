@@ -1,0 +1,69 @@
+#crypto {
+  scroll-margin-top: 95px;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 32px 0 40px;
+  border-top: 1px solid #ffffff26;
+  font: 12px/1.5 var(--mono);
+}
+#crypto h2 { font: 700 clamp(28px,4vw,46px)/1 var(--sans); letter-spacing: -.045em; margin: 0; }
+.cm-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; }
+.cm-group { display:flex; border:1px solid #ffffff50; }
+#crypto button, #crypto input {
+  border:0; border-radius:0; background:transparent; color:inherit;
+  padding:9px 14px; font:600 12px var(--mono); cursor:pointer;
+}
+#crypto button[aria-pressed=true] { background:var(--cream); color:var(--ink); }
+#crypto button:hover:enabled { box-shadow:inset 0 -2px var(--orange); }
+#crypto button:disabled { opacity:.55; cursor:default; }
+.cm-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(324px,32%); gap:34px; margin-top:30px; }
+.cm-meta, .cm-stats small { letter-spacing:.06em; text-transform:uppercase; color:#c1bbb1; font-size:11px; }
+.cm-meta { padding-bottom:14px; margin-bottom:16px; border-bottom:1px solid #ffffff30; }
+.cm-meta b, #cmStatus { color:#ff896a; }
+.cm-stats strong { display:block; font:600 clamp(16px,2vw,24px)/1.4 var(--sans); font-variant-numeric:tabular-nums; }
+#crypto canvas { width:100%; height:190px; display:block; margin-top:14px; }
+.cm-ticket { border:1px solid #ffffff42; padding:18px; background:#191816; }
+#crypto input { border:1px solid #ffffff50; width:94px; cursor:text; }
+.cm-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0; }
+#crypto .cm-actions button { color:white; padding:16px 4px; font-size:14px; background:#117347; }
+#crypto button[data-side=DOWN] { background:#b82520; }
+.cm-ticket p { color:#c1bbb1; margin:10px 0 0; }
+#cmMessage { color:var(--cream); }
+@media(max-width:850px){
+  .cm-grid { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .cm-stats>div { width:45%; }
+  #crypto button { padding:9px 11px; }
+  .cm-ticket { padding:12px; }
+}
+
+.cm-workspace { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; }
+.cm-workspace[hidden] { display:none; }
+.cm-workspace section { border:1px solid #ffffff38; padding:16px; min-width:0; }
+.cm-workspace h3 { font-size:15px; margin:0 0 6px; }
+.cm-workspace p { color:#c1bbb1; margin:0 0 12px; }
+.cm-workspace .cm-group { width:fit-content; margin-bottom:14px; max-width:100%; }
+.cm-depth-head, #crypto .cm-depth-row {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:right;
+  width:100%; padding:5px 10px; font-variant-numeric:tabular-nums;
+}
+.cm-depth-head { color:#c1bbb1; }
+#crypto .cm-depth-row.ask { background:linear-gradient(to left,#b8252040 var(--depth),transparent var(--depth)); }
+#crypto .cm-depth-row.bid { background:linear-gradient(to left,#11734755 var(--depth),transparent var(--depth)); }
+.cm-depth-row.ask span:first-child, .cm-workspace .loss { color:#ff8479; }
+.cm-depth-row.bid span:first-child, .cm-workspace .gain { color:#65d59a; }
+.cm-spread { text-align:center; padding:8px; border-block:1px solid #ffffff30; }
+#cmPositions article { border-bottom:1px solid #ffffff30; padding:10px 0; overflow-wrap:anywhere; }
+#cmPositions button { border:1px solid #ffffff50; margin-top:6px; }
+#cmPreview { margin-bottom:10px; color:#c1bbb1; }
+@media (max-width:850px) { .cm-workspace { grid-template-columns:1fr; } }
+.cm-devnet, .cm-history { border:1px solid #ffffff38; padding:16px; margin-top:22px; }
+#crypto [hidden] { display:none !important; }
+.cm-devnet .cm-row { justify-content:flex-start; margin-bottom:8px; }
+#crypto .cm-devnet button, #cmHistoryMore { border:1px solid #ffffff50; }
+#crypto .cm-devnet select { border:1px solid #ffffff50; color:inherit; background:#191816; padding:8px; max-width:100%; }
+#crypto #cmSearch { width:min(38ch, 100%); }
+.cm-catalog-label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.cm-history h3 { margin:0; }
+.cm-history .cm-group { flex-wrap:wrap; }
+.cm-history-row { padding:7px 0; margin-bottom:3px; border-bottom:1px solid #ffffff30; overflow-wrap:anywhere; }
+.cm-history-row a { margin-left:12px; color:#ff896a; }

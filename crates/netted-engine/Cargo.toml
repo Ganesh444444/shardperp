@@ -1,0 +1,7 @@
+[package]
+name = "netted-engine"
+version = "0.1.0"
+edition = "2021"
+description = "O(N) partition portfolio margin engine, Token-2022 yield accounting, and liquidation logic for Netted on Solana"
+
+[dependencies]

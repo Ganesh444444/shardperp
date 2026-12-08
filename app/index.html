@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shard Perp &amp; Prediction — Markets</title>
+  <link rel="stylesheet" href="/markets.css" />
+  <link rel="stylesheet" href="/crypto.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="/" data-action="home">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="word">SWING</span>
+        <span class="slash">/MARKETS</span>
+      </a>
+      <nav class="nav-links">
+        <button type="button" data-action="home" class="nav-link on" id="navMarkets">Explore</button>
+        <button type="button" data-action="portfolio" class="nav-link" id="navBook">Portfolio</button>
+        <a class="nav-link" id="navCrypto" href="/crypto" data-action="crypto">Crypto 5m/15m</a>
+        <a class="nav-link" href="/prediction.html#arena">Swing Prediction</a>
+        <a class="nav-link" href="/prediction.html#equities">Stock Spreads</a>
+        <a class="nav-link" href="/prediction.html#bundles">Bundles</a>
+        <a class="nav-link" href="/prediction.html#netted">Netted</a>
+      </nav>
+      <div class="nav-tools">
+        <label class="search">
+          <span class="sr">Search markets</span>
+          <input id="q" type="search" placeholder="Search markets" autocomplete="off" />
+        </label>
+        <button type="button" class="btn fill" id="walletBtn" data-action="portfolio">Paper $1,000</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <p class="kicker"><i></i> Paper book · binary &amp; multi-outcome</p>
+      <h1>Price what<br />happens next.</h1>
+      <p class="lede">
+        Trade event outcomes, follow crypto prices, and practice with paper funds. Each winning share pays $1.
+      </p>
+      <div class="hero-actions">
+        <a class="btn fill" href="#board">■ Explore</a>
+        <a class="btn ghost" href="/crypto" data-action="crypto">■ Crypto 5m/15m</a>
+        <a class="btn ghost" href="/prediction.html#arena">■ Swing Prediction</a>
+        <a class="btn ghost" href="/prediction.html#equities">■ Stock Spreads</a>
+        <a class="btn ghost" href="/prediction.html#bundles">■ Bundles (Copula)</a>
+        <a class="btn ghost" href="/prediction.html#netted">■ Netted Margin</a>
+      </div>
+    </div>
+
+  </section>
+  <section id="crypto" class="hidden" aria-label="Crypto Up or Down"></section>
+  <script type="module" src="/crypto.js?v=2"></script>
+
+  <main>
+    <section class="board" id="board">
+      <div class="wrap">
+        <div class="board-head">
+          <div>
+            <p class="kicker ink"><i></i> Open interest</p>
+            <h2>Markets people are pricing.</h2>
+          </div>
+          <p class="board-note" id="boardMeta"></p>
+        </div>
+        <div class="toolbar">
+          <div class="chips" id="cats" role="tablist">
+            <button type="button" class="chip on" data-action="filter" data-cat="All">All</button>
+            <button type="button" class="chip" data-action="filter" data-cat="Politics">Politics</button>
+            <button type="button" class="chip" data-action="filter" data-cat="Crypto">Crypto</button>
+            <button type="button" class="chip" data-action="filter" data-cat="Sports">Sports</button>
+            <button type="button" class="chip" data-action="filter" data-cat="Macro">Macro</button>
+            <button type="button" class="chip" data-action="filter" data-cat="Culture">Culture</button>
+            <button type="button" class="chip" data-action="filter" data-cat="Science">Science</button>
+          </div>
+          <label class="sort">
+            <span>Sort</span>
+            <select id="sort">
+              <option value="volume">Volume</option>
+              <option value="ending">Ending soon</option>
+              <option value="new">Newest</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="detail hidden" id="detail"></section>
+
+    <section class="board hidden" id="portfolio">
+      <div class="wrap">
+        <div class="board-head">
+          <div>
+            <p class="kicker ink"><i></i> Paper wallet</p>
+            <h2>Your open positions.</h2>
+          </div>
+          <button type="button" class="btn ink" data-action="reset">Reset to $1,000</button>
+        </div>
+        <div id="positions"></div>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <p class="kicker ink"><i></i> Settlement</p>
+        <h2>Three steps, one dollar a share.</h2>
+        <div class="steps">
+          <article>
+            <p class="step-no">[ 01 / BUY ]</p>
+            <div class="glyph" aria-hidden="true"></div>
+            <h3>Pay the printed price.</h3>
+            <p>A Yes share at 34¢ costs $0.34. Ten dollars buys about 29 shares. If Yes resolves, each share pays $1.</p>
+          </article>
+          <article>
+            <p class="step-no">[ 02 / PRICE ]</p>
+            <div class="glyph lock" aria-hidden="true"></div>
+            <h3>The price is a probability.</h3>
+            <p>62¢ means the book is pricing a 62% chance. You can buy the other side at the complement. No house line in the middle.</p>
+          </article>
+          <article>
+            <p class="step-no">[ 03 / SELL ]</p>
+            <div class="glyph bars" aria-hidden="true"></div>
+            <h3>Leave before it resolves.</h3>
+            <p>Sell shares back at the current price. Profit is the move in the probability, not a wait until the outcome is known.</p>
+          </article>
+          <article>
+            <p class="step-no">[ 04 / SETTLE ]</p>
+            <div class="glyph stack" aria-hidden="true"></div>
+            <h3>Winners are paid $1.</h3>
+            <p>When the rules are met, Yes shares pay $1 and No shares pay $0 — or the reverse. This board is paper money, so nothing leaves the browser.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>SWING / MARKETS</span>
+      <span id="market-footnote">Paper trading only. Prices on this board are illustrative.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/markets.js?v=5"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+[package]
+name = "netted"
+version = "0.1.0"
+description = "Netted — Portfolio Prediction Markets on Solana (Partition Netting & Token-2022 Yield Clearinghouse)"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "netted"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = "0.32.1"
+anchor-spl = { version = "0.32.1", features = ["token", "token_2022"] }

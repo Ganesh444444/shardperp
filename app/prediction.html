@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shard Perp &amp; Prediction — Trading Workspace</title>
+  <link rel="stylesheet" href="/prediction.css" />
+  <link rel="stylesheet" href="/crypto.css" />
+</head>
+<body>
+
+  <!-- ==================== 1. SWING EDITORIAL STICKY NAVBAR ==================== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="mark" aria-hidden="true"></span>
+        <span class="word">PREDICTION</span>
+        <span class="slash">// SWING</span>
+      </div>
+
+      <div class="view-switcher">
+        <button id="tabExplore" class="view-tab" type="button">Explore</button>
+        <button id="tabCrypto" class="view-tab" type="button">Crypto 5m/15m</button>
+        <button id="tabArena" class="view-tab" type="button">Swing Prediction</button>
+        <button id="tabEquities" class="view-tab is-accent active" type="button">Stock Spreads</button>
+        <button id="tabBundles" class="view-tab" type="button">Bundles</button>
+        <button id="tabNetted" class="view-tab" type="button">Netted Margin</button>
+      </div>
+
+      <input id="globalSearch" class="nav-search" type="text" placeholder="Search markets..." autocomplete="off" />
+
+      <div class="nav-tools">
+        <a class="back-book" href="/">/Markets</a>
+        <select id="networkSelect" class="nav-select" title="Switch Solana RPC Cluster">
+          <option value="devnet">Solana Devnet</option>
+          <option value="testnet">Solana Testnet</option>
+        </select>
+        <button id="faucetBtn" class="nav-btn faucet" type="button">+1k tUSDC</button>
+        <button id="connectWalletBtn" class="nav-btn" type="button">Connect Wallet</button>
+        <button id="openSpecBtn" class="nav-btn" type="button">Solana RPC &amp; DB</button>
+        <button id="openPortfolioBtn" class="nav-btn fill" type="button">
+          <span id="navWallet">$10,000.00</span>
+          <span id="portfolioBadge" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PILLAR 1: EXPLORE MARKETS ==================== -->
+  <main id="cryptoView" class="hidden"><section id="crypto" aria-label="Crypto Up or Down"></section></main>
+  <script type="module" src="/crypto.js"></script>
+  <main id="exploreView" class="hidden">
+    <section class="masthead">
+      <div class="wrap masthead-inner">
+        <p class="kicker"><i></i> Paper Markets &middot; Event, 1s Race &amp; Stock Spreads</p>
+        <h1 class="mast-title">Trade probabilities,<br />races, and spreads.</h1>
+        <p class="mast-sub">Same Swiss-editorial public book, expanded across binary event contracts, 1-second micro-volatility races, and zero-liquidation daily US stock option spreads.</p>
+      </div>
+      <div class="mast-strip">
+        <div class="wrap dual-hero">
+          <div class="hero-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <span class="kicker" style="margin:0;"><i></i> Swing Prediction &middot; 1s Crypto</span>
+                <strong id="heroBtcPrice" class="mono" style="font-size:13px;">BTC $46,500.00</strong>
+              </div>
+              <h2>First-to-<span id="heroTarget">100</span> Volatility Race</h2>
+              <p style="font-size:13px;color:rgba(243,239,230,0.72);">Simultaneous UP &amp; DOWN share prices tick in lockstep with 1-second BTC moves.</p>
+            </div>
+            <div class="hero-track-box mono" style="font-size:11px;">
+              <div class="race-bar-top">
+                <span style="color:#5ae29a;font-weight:700;">&#9650; UP <span id="heroUpPx">$0.50</span></span>
+                <span id="heroUpScore">0 / 100</span>
+              </div>
+              <div class="track-outer"><div id="heroUpBar" class="track-fill up-bright" style="width:0%"></div><div class="finish-check"></div></div>
+              <div class="race-bar-top">
+                <span style="color:#ff847d;font-weight:700;">&#9660; DOWN <span id="heroDnPx">$0.50</span></span>
+                <span id="heroDnScore">0 / 100</span>
+              </div>
+              <div class="track-outer"><div id="heroDnBar" class="track-fill down-bright" style="width:0%"></div><div class="finish-check"></div></div>
+            </div>
+            <button id="launchArenaBtn" class="cta-btn accent" type="button" style="border-color:var(--orange);">Launch Swing Prediction &rarr;</button>
+          </div>
+
+          <div class="hero-card accent-card">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <span class="equities-badge">EQUITIES // DAILY SPREADS</span>
+                <span class="mono" style="font-size:10.5px;color:#ffb199;">Zero Liquidation &bull; Linear Payoff</span>
+              </div>
+              <h2>Daily US Stock Option Spreads</h2>
+              <p style="font-size:13px;color:rgba(243,239,230,0.72);">Trade Bull, Bear &amp; Pin Range strike corridors settling at 4:00 PM ET with illustrative prices.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+              <div class="hero-track-box mono">
+                <span style="font-size:10px;color:rgba(243,239,230,0.6);">NVDA &middot; $135&ndash;$145</span>
+                <strong id="heroNvdaPx" style="font-size:16px;">$138.81</strong>
+                <span id="heroNvdaChg" style="font-size:10.5px;color:#ff847d;">-7.81% today</span>
+              </div>
+              <div class="hero-track-box mono">
+                <span style="font-size:10px;color:rgba(243,239,230,0.6);">TSLA &middot; $405&ndash;$415</span>
+                <strong id="heroTslaPx" style="font-size:16px;">$410.65</strong>
+                <span id="heroTslaChg" style="font-size:10.5px;color:#ff847d;">-3.32% today</span>
+              </div>
+            </div>
+            <button id="launchEquitiesBtn" class="cta-btn" type="button" style="background:var(--cream);color:var(--ink);border-color:var(--cream);">Launch Stock Spreads &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-body wrap">
+      <div class="toolbar">
+        <div class="chips" id="catPills">
+          <button class="chip on" data-cat="All" type="button">All</button>
+          <button class="chip" data-cat="Crypto" type="button">Crypto</button>
+          <button class="chip" data-cat="Stocks" type="button">Stocks</button>
+          <button class="chip" data-cat="Sports" type="button">Sports</button>
+          <button class="chip" data-cat="Politics" type="button">Politics</button>
+          <button class="chip" data-cat="Tech &amp; AI" type="button">Tech &amp; AI</button>
+        </div>
+        <select id="sortSelect" class="sort-select">
+          <option value="trending">Sort: Trending</option>
+          <option value="volume">Sort: Highest Volume</option>
+          <option value="ending">Sort: Ending Soon</option>
+        </select>
+      </div>
+      <section id="marketsGrid" class="markets-grid"></section>
+    </section>
+  </main>
+
+  <!-- ==================== PILLAR 2: SWING PREDICTION ==================== -->
+  <main id="arenaView" class="hidden">
+    <section class="masthead">
+      <div class="wrap masthead-inner" style="padding:26px 0 20px;">
+        <p class="kicker"><i></i> Swing Prediction · Steps scored on 1s candle closes</p>
+        <div class="arena-top-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="seg-group dark" id="arenaCoinGroup">
+              <button class="seg-btn active" id="btnAssetBtc" data-asset="BTCUSDT" type="button">BTC $5</button>
+              <button class="seg-btn" data-asset="ETHUSDT" type="button">ETH $2</button>
+              <button class="seg-btn" data-asset="SOLUSDT" type="button">SOL $0.10</button>
+            </div>
+            <div class="seg-group dark" id="arenaTargetGroup">
+              <button class="seg-btn" data-target="50" type="button">50 Sprint</button>
+              <button class="seg-btn active" data-target="100" type="button">100 Standard</button>
+              <button class="seg-btn" data-target="150" type="button">150 Marathon</button>
+            </div>
+            <div class="seg-group dark" id="arenaStepGroup" title="BTC Step Size">
+              <button class="seg-btn" data-step="2" type="button">$2</button>
+              <button class="seg-btn" data-step="3" type="button">$3</button>
+              <button class="seg-btn active" data-step="5" type="button">$5</button>
+              <button class="seg-btn" data-step="10" type="button">$10</button>
+            </div>
+            <div class="seg-group dark" id="arenaModeGroup" title="Step Counting Mode">
+              <button class="seg-btn active" data-mode="anchor" type="button">Anchor &plusmn;Step</button>
+              <button class="seg-btn" data-mode="candle" type="button">Every Candle</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="arena-pill-btn">
+              <span id="arenaFeedDot" class="pulse-dot" style="color:var(--orange);"></span>
+              <span id="arenaFeedTxt">CONNECTING 1S...</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-body wrap" style="padding-top:20px;">
+      <section class="race-panel">
+        <div class="race-panel-head mono">
+          <div style="font-size:12px;">
+            <strong>RACE #<span id="arenaRaceNum">1</span></strong>
+            <span style="color:var(--muted);margin:0 6px;">&middot;</span>
+            <span id="arenaSubtitle" style="color:var(--muted);">First to 100 moves ($5.00 step)</span>
+          </div>
+          <div id="arenaStatusPill" class="status-pill live">
+            <span class="pulse-dot" style="color:var(--orange);"></span>
+            <span id="arenaStatusTxt">LIVE RACE &middot; 00:00</span>
+          </div>
+          <div style="font-size:12px;display:flex;gap:14px;flex-wrap:wrap;">
+            <span><span style="color:var(--muted);">LIVE </span><strong id="arenaPriceEl">$46,500.00</strong></span>
+            <span><span style="color:var(--muted);">ANCHOR </span><strong id="arenaAnchorEl" style="color:var(--orange);">$46,500.00</strong></span>
+            <span><span style="color:var(--muted);">SAFETY </span><strong id="arenaSafetyEl">15:00</strong></span>
+          </div>
+        </div>
+
+        <div class="arena-tracks">
+          <div id="arenaUpCard" class="arena-track-card">
+            <div class="race-bar-top mono" style="margin-bottom:8px;">
+              <span style="color:var(--up);font-weight:700;font-size:12px;">&#9650; UP MOVES</span>
+              <div>
+                <span id="arenaUpPct" style="color:var(--muted);margin-right:8px;">0.0%</span>
+                <strong id="arenaUpScore" style="color:var(--up);font-size:18px;">0 / 100</strong>
+              </div>
+            </div>
+            <div class="track-outer light" style="height:12px;">
+              <div id="arenaUpBar" class="track-fill up" style="width:0%"></div>
+              <div class="finish-check"></div>
+            </div>
+          </div>
+
+          <div id="arenaDownCard" class="arena-track-card">
+            <div class="race-bar-top mono" style="margin-bottom:8px;">
+              <span style="color:var(--down);font-weight:700;font-size:12px;">&#9660; DOWN MOVES</span>
+              <div>
+                <span id="arenaDownPct" style="color:var(--muted);margin-right:8px;">0.0%</span>
+                <strong id="arenaDownScore" style="color:var(--down);font-size:18px;">0 / 100</strong>
+              </div>
+            </div>
+            <div class="track-outer light" style="height:12px;">
+              <div id="arenaDownBar" class="track-fill down" style="width:0%"></div>
+              <div class="finish-check"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace-2col">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <section class="panel-box">
+            <div class="panel-head">
+              <div>
+                <strong id="arenaChartTitle">BTCUSDT &middot; 1-SECOND CLOSES</strong>
+                <span id="arenaStepBadge" style="color:var(--muted);margin-left:8px;">&plusmn;$5.00 STEP</span>
+              </div>
+              <div style="color:var(--muted);">
+                &Delta; ANCHOR: <strong id="arenaAnchorDiff" style="color:var(--ink);">$0.00</strong>
+                <span style="margin:0 8px;color:var(--line-strong);">|</span>
+                ODDS: <strong id="headerUpPx" style="color:var(--up);">$0.50</strong> / <strong id="headerDnPx" style="color:var(--down);">$0.50</strong>
+              </div>
+            </div>
+            <div class="canvas-main-wrap">
+              <canvas id="priceCanvas"></canvas>
+              <div class="canvas-legend">
+                <span style="color:var(--up);">&#9632; 1s Up</span>
+                <span style="color:var(--down);">&#9632; 1s Down</span>
+                <span style="color:var(--orange);">-- Moving Anchor</span>
+                <span style="color:var(--muted);">-- &plusmn;Step (Closed candles)</span>
+                <span id="arenaBarCounter" style="color:var(--ink);font-weight:700;">0 closes</span>
+                <span id="arenaIntegrityBadge" style="color:var(--up);font-weight:700;">AUDIT OK</span>
+              </div>
+            </div>
+            <div class="canvas-sub-wrap">
+              <canvas id="shareCanvas"></canvas>
+              <div class="canvas-legend">
+                <span style="color:var(--up);">&#9473; UP Share ($0.xx)</span>
+                <span style="color:var(--down);">&#9473; DOWN Share ($0.xx)</span>
+                <span style="color:var(--muted);">50&cent; Midline</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>1-SECOND DETERMINISTIC AUDIT LOG</strong>
+              <span id="arenaAuditCount" style="color:var(--muted);">0 ticks</span>
+            </div>
+            <div class="audit-scroll">
+              <table class="data-tbl">
+                <thead>
+                  <tr><th>UTC</th><th>1s Close</th><th>Anchor</th><th>Diff</th><th>Move</th><th>UP / DN</th><th style="text-align:right;">Score</th></tr>
+                </thead>
+                <tbody id="arenaAuditBody">
+                  <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:16px;">Streaming 1-second closes...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div id="arenaSettleBanner" class="settle-banner hidden">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong id="settleTitle" class="mono" style="font-size:13px;color:var(--up);">&#9650; UP FIRST WINS</strong>
+              <span id="settleElapsed" class="mono" style="font-size:11px;color:var(--muted);">01:24</span>
+            </div>
+            <div class="summary-box">
+              <div class="sum-row"><span>Final Score</span><strong id="settleScore">100 UP &mdash; 84 DN</strong></div>
+              <div class="sum-row total"><span>Your Realized PnL</span><strong id="settlePnl" style="color:var(--up);">+$0.00</strong></div>
+            </div>
+            <div class="proof-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="color:var(--orange);font-weight:700;">PAPER SETTLEMENT HASH</span>
+                <button id="verifyProofBtn" class="btn-cashout" type="button">Check hash</button>
+              </div>
+              <div id="settleHash" style="word-break:break-all;">0x...</div>
+              <div id="settleTx" style="color:var(--muted);">Paper reference</div>
+            </div>
+          </div>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>LIVE SHARE MARKET</strong>
+              <span style="color:var(--orange);">150ms Speed-Bump &middot; 2% Fee</span>
+            </div>
+            <div class="pool-body">
+              <div class="live-cards-2">
+                <button id="cardUP" class="live-trade-card sel-up" data-side="UP" type="button">
+                  <div style="display:flex;justify-content:space-between;" class="mono">
+                    <strong style="color:var(--up);font-size:11px;">&#9650; UP FIRST</strong>
+                    <span id="deltaUP" style="font-size:10px;color:var(--up);">+0.0&cent;</span>
+                  </div>
+                  <div id="priceUP" class="live-price-big mono" style="color:var(--up);">$0.50</div>
+                  <div id="multUP" class="mono" style="font-size:11px;color:var(--muted);">1.96x payout</div>
+                </button>
+                <button id="cardDOWN" class="live-trade-card" data-side="DOWN" type="button">
+                  <div style="display:flex;justify-content:space-between;" class="mono">
+                    <strong style="color:var(--down);font-size:11px;">&#9660; DOWN FIRST</strong>
+                    <span id="deltaDOWN" style="font-size:10px;color:var(--down);">+0.0&cent;</span>
+                  </div>
+                  <div id="priceDOWN" class="live-price-big mono" style="color:var(--down);">$0.50</div>
+                  <div id="multDOWN" class="mono" style="font-size:11px;color:var(--muted);">1.96x payout</div>
+                </button>
+              </div>
+              <div class="chip-row-4">
+                <button class="chip-btn arena-chip" data-amt="25" type="button">$25</button>
+                <button class="chip-btn arena-chip" data-amt="100" type="button">$100</button>
+                <button class="chip-btn arena-chip" data-amt="250" type="button">$250</button>
+                <button class="chip-btn arena-chip" data-amt="500" type="button">$500</button>
+              </div>
+              <div class="input-box">
+                <span class="prefix">$</span>
+                <input id="arenaStakeInput" type="number" min="1" value="100" />
+                <span class="suffix">tUSDC</span>
+              </div>
+              <div class="summary-box">
+                <div class="sum-row"><span>Live Share Price</span><strong id="slipLivePx">$0.500</strong></div>
+                <div class="sum-row"><span>Est. Shares</span><strong id="slipShares">196.00 sh</strong></div>
+                <div class="sum-row total"><span>Max Payout ($1/sh)</span><strong id="slipPayout" style="color:var(--up);">$196.00</strong></div>
+              </div>
+              <button id="arenaBuyBtn" class="cta-btn up" type="button">BUY &#9650; UP FIRST @ $0.50</button>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>LIVE RACE POSITIONS (MTM)</strong>
+              <span id="arenaPosCount" style="color:var(--muted);">0 open</span>
+            </div>
+            <div id="arenaPositionsList" style="padding:12px;display:flex;flex-direction:column;gap:8px;"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PILLAR 3: EQUITIES STOCK SPREADS ==================== -->
+  <main id="equitiesView">
+    <section class="masthead">
+      <div class="wrap masthead-inner" style="padding:26px 0 20px;">
+        <p class="kicker"><i></i> Daily US Stock Option Spreads &middot; Zero Liquidation</p>
+        <div class="equities-header">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <span class="equities-badge">EQUITIES // DAILY SPREADS</span>
+            <div class="mono" style="font-size:11.5px;color:rgba(243,239,230,0.75);">
+              4:00 PM ET CLOSE IN <strong id="etCloseCountdown" style="color:#ffffff;">04:24:15</strong>
+            </div>
+            <div class="mono" style="font-size:11px;color:#5ae29a;display:flex;align-items:center;gap:6px;">
+              <span class="pulse-dot"></span> <span id="eqOracleStatus">LIVE EQUITIES ORACLE (NASDAQ + PYTH)</span>
+            </div>
+          </div>
+
+          <div class="seg-group dark">
+            <button id="subTabTrade" class="seg-btn accent-active" type="button">Trade Spreads</button>
+            <button id="subTabCup" class="seg-btn" type="button">LEADERBOARD</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-body wrap" style="padding-top:20px;">
+      <!-- SUB-TAB A: TRADE SPREADS -->
+      <div id="equitiesTradeSub">
+        <div id="stockTickerStrip" class="stock-ticker-strip"></div>
+
+        <div id="stockSettleBanner" class="settle-banner hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong id="stockSettleTitle" class="mono" style="font-size:13px;color:var(--orange);">4:00 PM ET DAILY CLOSE SETTLED</strong>
+            <span id="stockSettleClosePx" class="mono" style="font-size:12px;">Paper close: $142.50</span>
+          </div>
+          <div id="stockSettleDetails" class="summary-box"></div>
+          <div class="proof-box">
+            <span style="color:var(--orange);font-weight:700;">Paper close SHA-256 SETTLEMENT HASH</span>
+            <div id="stockSettleHash" style="word-break:break-all;">0x...</div>
+          </div>
+        </div>
+
+        <div class="workspace-2col">
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <section class="panel-box">
+              <div class="panel-head">
+                <div>
+                  <strong id="stockChartTitle">NVDA &middot; Intraday Price</strong>
+                  <span style="color:var(--muted);margin-left:8px;">WIDTH $10.00</span>
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;">
+                  <span>SPOT: <strong id="stockSpotHeader" style="color:var(--orange);">$138.81</strong></span>
+                  <strong id="stockChgHeader" style="color:var(--down);">-7.81%</strong>
+                </div>
+              </div>
+
+              <div class="seg-group" id="stockChartMode" role="group" aria-label="Stock chart view">
+                <button class="seg-btn active" data-chart-mode="price" aria-pressed="true" type="button">Price Chart</button>
+                <button class="seg-btn" data-chart-mode="payoff" aria-pressed="false" type="button">Payoff Curve</button>
+              </div>
+              <div class="canvas-payoff-wrap">
+                <canvas id="payoffCanvas"></canvas>
+                <div class="canvas-legend">
+                  <span style="color:var(--up);">&#9632; Profit Zone</span>
+                  <span style="color:var(--down);">&#9632; Loss Zone</span>
+                  <span style="color:var(--orange);">-- Live Spot</span>
+                  <span style="color:var(--ink);">| Strikes &amp; Break-Even</span>
+                </div>
+              </div>
+
+              <div id="corridorGrid" class="corridor-grid"></div>
+
+            </section>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <section class="panel-box">
+              <div class="panel-head">
+                <strong>SPREAD ORDER TICKET</strong>
+                <span style="color:var(--orange);">ZERO LIQUIDATION</span>
+              </div>
+              <div class="pool-body">
+                <div class="strat-tabs-3" id="stratTabs">
+                  <button class="strat-tab active-bull" data-strat="BULL" type="button">&#9650; BULL SPREAD</button>
+                  <button class="strat-tab" data-strat="BEAR" type="button">&#9660; BEAR SPREAD</button>
+                  <button class="strat-tab" data-strat="PIN" type="button">&#9670; PIN RANGE</button>
+                </div>
+
+                <div class="summary-box" style="border-color:var(--line-strong);">
+                  <div class="sum-row"><span>Selected Corridor</span><strong id="tkCorridor">NVDA $135 &ndash; $145</strong></div>
+                  <div class="sum-row"><span>Entry Price / Spread Token</span><strong id="tkEntryPx" style="color:var(--orange);">$4.42</strong></div>
+                </div>
+
+                <div class="chip-row-4">
+                  <button class="chip-btn stock-chip" data-amt="50" type="button">$50</button>
+                  <button class="chip-btn stock-chip" data-amt="100" type="button">$100</button>
+                  <button class="chip-btn stock-chip" data-amt="250" type="button">$250</button>
+                  <button class="chip-btn stock-chip" data-amt="500" type="button">$500</button>
+                </div>
+
+                <div class="input-box">
+                  <span class="prefix">$</span>
+                  <input id="stockStakeInput" type="number" min="1" value="100" />
+                  <span class="suffix">tUSDC</span>
+                </div>
+
+                <div class="summary-box">
+                  <div class="sum-row"><span>Spread Tokens (Contracts)</span><strong id="tkTokens">22.62 tokens</strong></div>
+                  <div class="sum-row"><span>Total Cost / Max Loss</span><strong id="tkMaxLoss" style="color:var(--down);">$100.00 (Zero Liq)</strong></div>
+                  <div class="sum-row"><span>Max Payout at 4:00 PM</span><strong id="tkMaxPayout">$226.24</strong></div>
+                  <div class="sum-row"><span>Break-Even Price(s)</span><strong id="tkBreakEven" style="color:var(--orange);">$139.42</strong></div>
+                  <div class="sum-row total"><span>Max Profit / ROI</span><strong id="tkMaxProfit" style="color:var(--up);">+$126.24 (+126.2%)</strong></div>
+                </div>
+
+                <button id="buySpreadBtn" class="cta-btn up" type="button">BUY BULL SPREAD</button>
+              </div>
+            </section>
+
+            <section class="panel-box">
+              <div class="panel-head">
+                <strong>ACTIVE STOCK SPREADS (MTM)</strong>
+                <span id="stockPosCount" style="color:var(--muted);">0 open</span>
+              </div>
+              <div id="stockPositionsList" style="padding:12px;display:flex;flex-direction:column;gap:8px;"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TAB B: LEADERBOARD -->
+      <div id="equitiesCupSub" class="hidden">
+        <section class="cup-hero">
+          <div>
+            <span class="equities-badge" style="margin-bottom:12px;">LEADERBOARD &middot; Season 1</span>
+            <h1 style="font-size:32px;font-weight:700;letter-spacing:-0.035em;line-height:1.05;margin-bottom:8px;">LEADERBOARD</h1>
+            <p style="font-size:14px;color:rgba(243,239,230,0.76);max-width:540px;">
+              Compare your paper returns with sample portfolios.
+            </p>
+          </div>
+          <div style="border:1px solid var(--line-dark-strong);background:var(--ink-2);padding:16px;display:flex;flex-direction:column;gap:10px;">
+            <div class="mono" style="font-size:10.5px;color:var(--orange);letter-spacing:0.08em;font-weight:700;">CONNECT X PROFILE TO JOIN LEADERBOARD</div>
+            <div style="display:flex;gap:8px;">
+              <input id="xHandleInput" type="text" placeholder="@ganesh_builds" style="flex:1;background:var(--ink);border:1px solid var(--line-dark-strong);color:var(--cream);padding:9px 10px;font-family:var(--mono);font-size:12px;outline:none;" />
+              <button id="joinCupBtn" class="ctrl-btn accent" style="padding:9px 14px;" type="button">Join leaderboard</button>
+            </div>
+            <div id="cupRefBox" class="hidden mono" style="display:flex;justify-content:space-between;align-items:center;border:1px solid var(--orange);background:var(--ink);padding:8px 10px;font-size:11px;">
+              <span>REFERRAL: <strong id="cupRefCode" style="color:#ffb199;">PREDICTION-XXXX</strong></span>
+              <button id="copyRefBtn" class="nav-btn" style="padding:4px 8px;" type="button">Copy Link</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="cup-stat-grid mono">
+          <div class="cup-stat">
+            <span class="wallet-label">Season ends in</span>
+            <strong id="cupTimer" style="font-size:20px;color:var(--orange);">06d 14:22:09</strong>
+          </div>
+          <div class="cup-stat">
+            <span class="wallet-label">Your Rank</span>
+            <strong id="cupRank" style="font-size:20px;">#11</strong>
+          </div>
+          <div class="cup-stat">
+            <span class="wallet-label">Paper Equity / ROI</span>
+            <strong id="cupEquityRoi" style="font-size:20px;color:var(--up);">$10,000 (+0.0%)</strong>
+          </div>
+          <div class="cup-stat">
+            <span class="wallet-label">Win Rate</span>
+            <strong id="cupWinRate" style="font-size:20px;">0.0%</strong>
+          </div>
+        </div>
+
+        <section class="panel-box">
+          <div class="panel-head">
+            <strong>LEADERBOARD</strong>
+            <span style="color:var(--orange);">SORTED BY ROI %</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-tbl">
+              <thead>
+                <tr><th>Rank</th><th>X Handle</th><th>Favorite Ticker</th><th>Trades</th><th>Win Rate</th><th>Total PnL</th><th style="text-align:right;">ROI %</th></tr>
+              </thead>
+              <tbody id="cupLeaderboardBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PILLAR 4: BUNDLES (IDEA 1 GAUSSIAN COPULA) ==================== -->
+  <main id="bundlesView" class="hidden">
+    <section class="masthead">
+      <div class="wrap masthead-inner" style="padding:28px 0 22px;">
+        <p class="kicker"><i></i> <span class="arena-pill-btn">Gaussian Copula Pricing</span></p>
+        <h1 class="mast-title" style="font-size:clamp(32px,4.4vw,50px);">Smart Combos</h1>
+        <p class="mast-sub mono" style="font-size:12px;">Correlated Multi-Leg Parlays</p>
+      </div>
+      <div class="mast-strip">
+        <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div class="seg-group dark" id="bundleClusterGroup"></div>
+          <div class="mono" style="font-size:11px;color:rgba(243,239,230,0.75);">
+            ACTIVE LEGS: <strong id="bundleActiveCount" style="color:#ffffff;">3 / 5</strong>
+            <span style="margin:0 8px;color:var(--line-dark-strong);">|</span>
+            FRECHET BOUNDS: <strong id="bundleFrechetEl" style="color:#ffb199;">[0.0%, 30.0%]</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-body wrap" style="padding-top:20px;">
+      <div class="kpi-grid-4 mono">
+        <div class="kpi-card">
+          <span class="wallet-label">Naive Independent (&Pi; p&#7522;)</span>
+          <strong id="bundleNaiveEl" style="font-size:22px;color:var(--muted);">7.20%</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="wallet-label">Genz Copula Price (&Phi;_N)</span>
+          <strong id="bundleCorrEl" style="font-size:22px;color:var(--orange);">16.96%</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="wallet-label">Correlation Pricing Gap</span>
+          <strong id="bundleGapEl" style="font-size:22px;color:var(--up);">+9.76 pp</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="wallet-label">Implied Max ROI ($1 Payoff)</span>
+          <strong id="bundleRoiEl" style="font-size:22px;">5.90x</strong>
+        </div>
+      </div>
+
+      <div class="workspace-2col">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <section class="panel-box">
+            <div class="panel-head">
+              <div>
+                <strong id="bundleClusterTitle">US MACRO EVENTS 2027</strong>
+                <span id="bundleClusterSub" style="color:var(--muted);margin-left:8px;"></span>
+              </div>
+              <span class="mono" style="color:var(--orange);">SELECT 2 TO 5 EVENTS</span>
+            </div>
+            <div class="pool-body">
+              <div style="background:var(--cream);border:1px solid var(--line);padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;" class="mono">
+                  <strong style="font-size:11px;">PAIRWISE CORRELATION (&rho;)</strong>
+                  <strong id="bundleRhoVal" style="font-size:13px;color:var(--orange);">+0.50</strong>
+                </div>
+                <input id="bundleRhoSlider" class="range-input" type="range" min="-0.30" max="0.90" step="0.05" value="0.50" />
+                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;" class="mono">
+                  <span>-0.30 Inverse</span>
+                  <span>0.00 Independent</span>
+                  <span>+0.90 Strong Comovement</span>
+                </div>
+              </div>
+
+              <div id="bundleLegsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+              <div class="gap-bars">
+                <div class="mono" style="font-size:10.5px;color:var(--muted);">NAIVE INDEPENDENT VS. GENZ COPULA PROBABILITY</div>
+                <div class="payoff-bar-row">
+                  <span>Naive (&Pi; p&#7522;)</span>
+                  <div class="payoff-track"><div id="bundleNaiveBar" class="payoff-fill" style="width:7.2%;background:var(--muted);"></div></div>
+                  <strong id="bundleNaiveBarTxt" style="text-align:right;">7.20%</strong>
+                </div>
+                <div class="payoff-bar-row">
+                  <span>Genz Copula</span>
+                  <div class="payoff-track"><div id="bundleCorrBar" class="payoff-fill" style="width:17%;background:var(--orange);"></div></div>
+                  <strong id="bundleCorrBarTxt" style="text-align:right;color:var(--orange);">16.96%</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>2^N SCENARIO PAYOFF TREE</strong>
+              <span id="bundleTreeCount" style="color:var(--muted);">8 scenarios</span>
+            </div>
+            <div class="audit-scroll">
+              <table class="data-tbl">
+                <thead>
+                  <tr><th>#</th><th>Event Outcomes</th><th>Status</th><th>Payout</th><th style="text-align:right;">Net Profit</th></tr>
+                </thead>
+                <tbody id="bundleTreeBody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>CORRELATED BUNDLE TICKET</strong>
+              <span style="color:var(--orange);">GENZ HALTON QMC</span>
+            </div>
+            <div class="pool-body">
+              <div class="summary-box" style="border-color:var(--line-strong);">
+                <div class="sum-row"><span>Bundle Share Price</span><strong id="btPrice">$0.1696</strong></div>
+                <div class="sum-row"><span>Naive Venue Price</span><strong id="btNaive">$0.0720</strong></div>
+              </div>
+              <div class="chip-row-4">
+                <button class="chip-btn bundle-chip" data-amt="25" type="button">$25</button>
+                <button class="chip-btn bundle-chip" data-amt="100" type="button">$100</button>
+                <button class="chip-btn bundle-chip" data-amt="250" type="button">$250</button>
+                <button class="chip-btn bundle-chip" data-amt="500" type="button">$500</button>
+              </div>
+              <div class="input-box">
+                <span class="prefix">$</span>
+                <input id="bundleStakeInput" type="number" min="1" value="100" />
+                <span class="suffix">tUSDC</span>
+              </div>
+              <div class="summary-box">
+                <div class="sum-row"><span>Est. Bundle Shares</span><strong id="btShares">589.62 sh</strong></div>
+                <div class="sum-row total"><span>Payout If All YES ($1/sh)</span><strong id="btPayout" style="color:var(--up);">$589.62</strong></div>
+              </div>
+              <button id="buyBundleBtn" class="cta-btn accent" type="button">BUY JOINT BUNDLE @ 16.96&cent;</button>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>OPEN JOINT BUNDLES</strong>
+              <span id="bundlePosCount" style="color:var(--muted);">0 open</span>
+            </div>
+            <div id="bundlePositionsList" style="padding:12px;display:flex;flex-direction:column;gap:8px;"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PILLAR 5: NETTED (C01 PORTFOLIO MARGINING) ==================== -->
+  <main id="nettedView" class="hidden">
+    <section class="masthead">
+      <div class="wrap masthead-inner" style="padding:28px 0 22px;">
+        <p class="kicker"><i></i> <span class="arena-pill-btn">Netted C01 Engine</span></p>
+        <h1 class="mast-title" style="font-size:clamp(32px,4.4vw,50px);">Portfolio Margin</h1>
+        <p class="mast-sub mono" style="font-size:12px;">Use one pool of collateral for positions across mutually exclusive outcomes.</p>
+      </div>
+      <div class="mast-strip">
+        <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div class="seg-group dark" id="nettedPresetGroup"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="nettedClearBtn" class="arena-pill-btn" type="button">Zero Legs</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-body wrap" style="padding-top:20px;">
+      <div class="kpi-grid-4 mono">
+        <div class="kpi-card">
+          <span class="wallet-label">Unnetted (Polymarket Cost)</span>
+          <strong id="netPolyEl" style="font-size:22px;color:var(--muted);">$310.00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="wallet-label">Netted Max Loss Required</span>
+          <strong id="netMaxLossEl" style="font-size:22px;color:var(--orange);">$10.00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="wallet-label">Freed Capital (Saved)</span>
+          <strong id="netFreedEl" style="font-size:22px;color:var(--up);">$300.00</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="wallet-label">Capital Efficiency / 6m Yield</span>
+          <strong id="netEffEl" style="font-size:22px;">31.0x / $6.00</strong>
+        </div>
+      </div>
+
+      <div class="workspace-2col">
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <section class="panel-box">
+            <div class="panel-head">
+              <div>
+                <strong id="netMarketTitle">WHO WINS THE 2028 DEMOCRATIC NOMINATION?</strong>
+                <span id="netMarketSub" style="color:var(--muted);margin-left:8px;"></span>
+              </div>
+              <span style="color:var(--orange);">O(N) DETERMINISTIC CLEARING</span>
+            </div>
+            <div class="pool-body">
+              <div id="netLegsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>PAYOFF VECTOR ACROSS ALL N MUTUALLY EXCLUSIVE OUTCOMES</strong>
+              <span id="netMinOutcomeLabel" style="color:var(--down);">MIN PAYOFF FLOOR: $300.00</span>
+            </div>
+            <div id="netPayoffBars" class="pool-body" style="gap:9px;"></div>
+          </section>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>MARGIN HEALTH &amp; LOCK TICKET</strong>
+              <span id="netHealthBadge" class="mono" style="color:var(--up);font-weight:700;">SOLVENT (100%)</span>
+            </div>
+            <div class="pool-body">
+              <div style="background:var(--cream);border:1px solid var(--line);padding:12px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;" class="mono">
+                  <strong style="font-size:11px;">STRESS TEST MARK-TO-MARKET SHIFT</strong>
+                  <strong id="netStressVal" style="font-size:12px;color:var(--orange);">0&cent;</strong>
+                </div>
+                <input id="netStressSlider" class="range-input" type="range" min="-20" max="20" step="1" value="0" />
+              </div>
+
+              <div class="summary-box">
+                <div class="sum-row"><span>Total Cost Basis</span><strong id="ntCost">$310.00</strong></div>
+                <div class="sum-row"><span>Worst-Case Min Payoff</span><strong id="ntMinPay">$300.00</strong></div>
+                <div class="sum-row"><span>Netted Margin Locked (Max Loss)</span><strong id="ntMargin" style="color:var(--orange);">$10.00</strong></div>
+                <div class="sum-row"><span>Maintenance Margin (80%)</span><strong id="ntMaint">$8.00</strong></div>
+                <div class="sum-row"><span>Effective Margin Equity</span><strong id="ntEffEq" style="color:var(--up);">$10.00</strong></div>
+                <div class="sum-row total"><span>4.0% APY on Freed Collateral (12m)</span><strong id="ntYield" style="color:var(--up);">$12.00</strong></div>
+              </div>
+
+              <button id="lockNettedBtn" class="cta-btn up" type="button">LOCK NETTED PORTFOLIO ($10.00 MARGIN)</button>
+            </div>
+          </section>
+
+          <section class="panel-box">
+            <div class="panel-head">
+              <strong>ACTIVE NETTED VAULTS</strong>
+              <span id="netVaultCount" style="color:var(--muted);">0 active</span>
+            </div>
+            <div id="netVaultsList" style="padding:12px;display:flex;flex-direction:column;gap:8px;"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <span>Shard Perp &amp; Prediction</span>
+      <span>Paper execution only. Crypto prices from Binance.</span>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER DRAWERS ==================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <aside id="tradeDrawer" class="drawer">
+    <div class="drawer-head">
+      <div class="mono" style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;">
+        <span id="tdCat" style="color:var(--orange);font-weight:700;">Crypto</span>
+        <span id="tdExp" style="color:rgba(243,239,230,0.65);margin-left:8px;"></span>
+      </div>
+      <button class="drawer-close" data-close type="button">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <h3 id="tdTitle" style="font-size:22px;letter-spacing:-0.03em;line-height:1.15;font-weight:700;"></h3>
+      <div id="tdChartBox" style="background:var(--card);border:1px solid var(--line);padding:10px;"></div>
+      <div style="background:var(--card);border:1px solid var(--line);padding:12px;font-size:13px;color:var(--muted);">
+        <strong class="mono" style="color:var(--ink);font-size:10px;letter-spacing:0.1em;display:block;margin-bottom:5px;">RULES</strong>
+        <span id="tdRules"></span>
+      </div>
+      <div class="live-cards-2">
+        <button id="tdOptA" class="live-trade-card sel-up" type="button"><strong id="tdOptAName" class="mono">YES</strong> <span id="tdOptAPx" class="mono" style="float:right;">64&cent;</span></button>
+        <button id="tdOptB" class="live-trade-card" type="button"><strong id="tdOptBName" class="mono">NO</strong> <span id="tdOptBPx" class="mono" style="float:right;">36&cent;</span></button>
+      </div>
+      <div class="chip-row-4">
+        <button class="chip-btn td-chip" data-amt="25" type="button">$25</button>
+        <button class="chip-btn td-chip" data-amt="50" type="button">$50</button>
+        <button class="chip-btn td-chip" data-amt="100" type="button">$100</button>
+        <button class="chip-btn td-chip" data-amt="250" type="button">$250</button>
+      </div>
+      <div class="input-box">
+        <span class="prefix">$</span>
+        <input id="tdAmount" type="number" min="1" value="50" />
+        <span class="suffix">tUSDC</span>
+      </div>
+      <div class="summary-box">
+        <div class="sum-row"><span>Est. Shares</span><strong id="tdShares">78.13</strong></div>
+        <div class="sum-row total"><span>Max Payout / ROI</span><strong id="tdPayout" style="color:var(--up);">$78.13 (+56.3%)</strong></div>
+      </div>
+      <button id="tdConfirmBtn" class="cta-btn up" type="button">Confirm Paper Order</button>
+    </div>
+  </aside>
+
+  <aside id="portfolioDrawer" class="drawer">
+    <div class="drawer-head">
+      <strong class="mono" style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;">Paper Portfolio</strong>
+      <button class="drawer-close" data-close type="button">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;" class="mono">
+        <div style="background:var(--card);border:1px solid var(--line);padding:10px;">
+          <span class="wallet-label">Total Equity</span>
+          <strong id="portEquity" style="font-size:14px;">$10,000.00</strong>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--line);padding:10px;">
+          <span class="wallet-label">Available</span>
+          <strong id="portCash" style="font-size:14px;color:var(--up);">$10,000.00</strong>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--line);padding:10px;">
+          <span class="wallet-label">Unrealized</span>
+          <strong id="portUnreal" style="font-size:14px;">+$0.00</strong>
+        </div>
+      </div>
+
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--orange);margin-bottom:6px;font-weight:700;letter-spacing:0.08em;">1. OPEN STOCK SPREADS</div>
+        <div id="portStockList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--ink);margin-bottom:6px;font-weight:700;letter-spacing:0.08em;">2. OPEN SWING PREDICTION TICKETS</div>
+        <div id="portSwingList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:700;letter-spacing:0.08em;">3. OPEN EVENT MARKET POSITIONS</div>
+        <div id="portEventList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--orange);margin-bottom:6px;font-weight:700;letter-spacing:0.08em;">4. OPEN BUNDLES (GAUSSIAN COPULA)</div>
+        <div id="portBundleList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--up);margin-bottom:6px;font-weight:700;letter-spacing:0.08em;">5. ACTIVE NETTED MARGIN VAULTS (C01)</div>
+        <div id="portNettedList" style="display:flex;flex-direction:column;gap:7px;"></div>
+      </div>
+      <div>
+        <div class="mono" style="font-size:10px;color:var(--muted);margin-bottom:6px;letter-spacing:0.08em;">RECENT TRADE &amp; SETTLEMENT HISTORY</div>
+        <div id="portHistList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      </div>
+    </div>
+  </aside>
+
+  <aside id="specDrawer" class="drawer">
+    <div class="drawer-head">
+      <strong class="mono" style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;">Solana RPC, DB &amp; Anchor Programs</strong>
+      <button class="drawer-close" data-close type="button">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="summary-box">
+        <div class="sum-row"><span>Persistence</span><strong style="color:var(--up);">SQLite (app/data/prediction.db)</strong></div>
+        <div class="sum-row"><span>Solana Cluster</span><strong id="specChainName">Solana Devnet</strong></div>
+        <div class="sum-row"><span>Live RPC Slot</span><strong id="specSolSlot" style="color:var(--orange);">Querying RPC...</strong></div>
+        <div class="sum-row"><span>Bundles Program</span><strong id="specBundlesProg">Checking Devnet...</strong></div>
+        <div class="sum-row"><span>Netted Program</span><strong id="specNettedProg">Checking Devnet...</strong></div>
+        <div class="sum-row"><span>Wallet</span><strong id="specWalletAddr">Not Connected</strong></div>
+        <div class="sum-row"><span>Wallet SOL (<span id="specClusterTag">devnet</span>)</span><strong id="specSolBal">—</strong></div>
+        <div class="sum-row">
+          <span>Auto-Sign Memo Tx</span>
+          <label class="mono" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input id="autoSignToggle" type="checkbox" style="accent-color:var(--orange);" />
+            <span>Send on Phantom</span>
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="specConnectWallet" class="ctrl-btn primary" style="flex:1;" type="button">Connect Phantom</button>
+        <button id="specResetDbBtn" class="ctrl-btn" style="flex:1;" type="button">Reset SQLite Book</button>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="mono" style="font-size:10px;color:var(--muted);letter-spacing:0.08em;">SOLANA RPC SIMULATIONS &amp; TX FEED</span>
+          <span id="txFeedCount" class="mono" style="font-size:10px;color:var(--orange);">0 entries</span>
+        </div>
+        <div id="txFeedList" style="display:flex;flex-direction:column;gap:6px;max-height:175px;overflow-y:auto;"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:6px;flex-wrap:wrap;">
+          <div class="seg-group" id="abiSwitch">
+            <button class="seg-btn active" data-abi="race" type="button">swing_race.rs</button>
+            <button class="seg-btn" data-abi="spread" type="button">equities_spread.rs</button>
+            <button class="seg-btn" data-abi="bundles" type="button">bundles.rs</button>
+            <button class="seg-btn" data-abi="netted" type="button">netted.rs</button>
+          </div>
+          <button id="copySolBtn" class="btn-cashout" type="button">Copy</button>
+        </div>
+        <pre id="solCodeEl" class="sol-code"></pre>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toastWrap" class="toast-wrap"></div>
+  <script src="/vendor/solana-web3.min.js"></script>
+  <script type="module" src="/prediction.js"></script>
+</body>
+</html>

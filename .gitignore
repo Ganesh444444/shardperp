@@ -1,0 +1,11 @@
+node_modules/
+.idea/
+.DS_Store
+.env
+.env.*
+!.env.example
+target/
+app/data/
+app/predict.bundle.js
+scripts/twap-resolver.cjs
+*.log

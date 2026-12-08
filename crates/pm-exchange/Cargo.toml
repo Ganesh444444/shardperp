@@ -1,0 +1,7 @@
+[package]
+name = "pm-exchange"
+version = "0.1.0"
+edition = "2021"
+description = "Prediction Market 2.0 core engine: Unified PositionManager, 3-path Hybrid CLOB, BTC 5m TWAP & speed-bump, Dynamic pm-AMM, Quadratic fees, Conditional orders, Yield & Compliance"
+
+[dependencies]
